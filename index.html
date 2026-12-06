@@ -964,7 +964,7 @@ function movePill(){const b=document.querySelector('.tabs button.on'),p=$('#pill
   const x=b.offsetLeft,w=b.offsetWidth;if(G()&&p.dataset.ready)G().to(p,{x,width:w,duration:.5,ease:'elastic.out(1,.75)'});else{p.style.width=w+'px';p.style.transform=`translateX(${x}px)`;p.dataset.ready=1;}}
 function afterRender(){
   const g=G();
-  if(animIn&&g){g.from('#view > *',{opacity:0,y:18,duration:.55,stagger:.045,ease:'power3.out',clearProps:'all'});}
+  if(animIn&&g){g.from('#view > *',{opacity:0,y:18,duration:.55,stagger:.045,ease:'power3.out',clearProps:'opacity,transform'});}
   if(tab==='progress'){
     requestAnimationFrame(()=>document.querySelectorAll('.rings circle.v').forEach(c=>c.style.strokeDashoffset=c.dataset.to));
     document.querySelectorAll('.cnt').forEach(el=>{const to=+el.dataset.to;if(!animIn||!g||!to){el.textContent=to;return;}const o={v:0};g.to(o,{v:to,duration:1.1,ease:'power2.out',onUpdate:()=>el.textContent=Math.round(o.v)});});
