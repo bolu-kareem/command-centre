@@ -1,7 +1,7 @@
 // Keeps the app working offline. Network first, so updates you upload show up straight away.
-const CACHE = 'wcc-v3';
+const CACHE = 'wcc-v5';
 const ASSETS = ['./', './index.html', './manifest.json', './icon-180.png', './icon-192.png', './icon-512.png'];
-const FONT_HOSTS = ['fonts.googleapis.com', 'fonts.gstatic.com'];
+const FONT_HOSTS = ['fonts.googleapis.com', 'fonts.gstatic.com', 'cdnjs.cloudflare.com', 'cdn.jsdelivr.net'];
 
 self.addEventListener('install', e => {
   e.waitUntil(caches.open(CACHE).then(c => c.addAll(ASSETS)));
@@ -16,7 +16,7 @@ self.addEventListener('activate', e => {
 self.addEventListener('fetch', e => {
   if (e.request.method !== 'GET') return;
   const url = new URL(e.request.url);
-  // Only handle the app's own files and its font. Reminder requests go straight to the network.
+  // Only handle the app's own files, its font and animation libraries. AI and reminder requests go straight to the network.
   if (url.origin !== location.origin && !FONT_HOSTS.includes(url.hostname)) return;
   e.respondWith(
     fetch(e.request)
