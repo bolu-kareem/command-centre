@@ -1,5 +1,5 @@
 // Keeps the app working offline. Network first, so updates you upload show up straight away.
-const CACHE = 'wcc-v5';
+const CACHE = 'wcc-v6';
 const ASSETS = ['./', './index.html', './manifest.json', './icon-180.png', './icon-192.png', './icon-512.png'];
 const FONT_HOSTS = ['fonts.googleapis.com', 'fonts.gstatic.com', 'cdnjs.cloudflare.com', 'cdn.jsdelivr.net'];
 
@@ -18,8 +18,10 @@ self.addEventListener('fetch', e => {
   const url = new URL(e.request.url);
   // Only handle the app's own files, its font and animation libraries. AI and reminder requests go straight to the network.
   if (url.origin !== location.origin && !FONT_HOSTS.includes(url.hostname)) return;
+  // the app's own files always skip the browser cache, so a new upload shows up straight away
+  const go = url.origin === location.origin ? fetch(e.request.url, { cache: 'no-cache' }) : fetch(e.request);
   e.respondWith(
-    fetch(e.request)
+    go
       .then(res => {
         const copy = res.clone();
         caches.open(CACHE).then(c => c.put(e.request, copy));
